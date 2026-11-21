@@ -1,9 +1,9 @@
 module github.com/irbgeo/irregular-verbs-tgbot
 
-go 1.26
+go 1.27.4
 
 require (
-	github.com/irbgeo/go-tgbot v0.0.0-20260927121638-53729b14ae06
+	github.com/irbgeo/go-tgbot v0.0.0-20261031083418-4dd55a2328d2
 	github.com/kelseyhightower/envconfig v1.4.0
 	github.com/stretchr/testify v1.11.1
 	go.mongodb.org/mongo-driver v1.17.9
