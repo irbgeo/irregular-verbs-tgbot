@@ -27,7 +27,8 @@ func learnPrompt(q *service.QuizView) string {
 	if q.Format == "choice" {
 		verb = "Выберите "
 	}
-	anchor := q.AnchorValue
+	// the label tells homographs apart: "lay" is the base of lay and the past of lie
+	anchor := q.AnchorValue + " (" + kindLabel[q.AnchorKind] + ")"
 	icon := "🎓 "
 	if q.Repeat {
 		icon = "🔁 "

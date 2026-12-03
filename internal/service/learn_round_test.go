@@ -34,7 +34,7 @@ func TestBuildRoundPicksFormsOnly(t *testing.T) {
 			Mode:   2,
 		},
 	}) // input
-	svc.rng = seqRng(0, 1) // anchor index 0 (base), target index 1 (past)
+	svc.rng = seqRng(0, 0) // anchor index 0 (base), target index 0 of the other two (past)
 	sess := &Session{
 		Mode: "learn",
 		Base: "go",

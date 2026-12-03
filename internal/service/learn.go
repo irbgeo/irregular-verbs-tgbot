@@ -167,8 +167,14 @@ func (s *Service) buildRound(u *User, sess *Session) {
 		KindPast,
 		KindParticiple,
 	}
-	sess.AnchorKind = kinds[s.rng(len(kinds))]
-	sess.TargetKind = kinds[s.rng(len(kinds))]
+	anchor := s.rng(len(kinds))
+	// the target is one of the two other forms: asking the shown form is no question
+	target := s.rng(len(kinds) - 1)
+	if target >= anchor {
+		target++
+	}
+	sess.AnchorKind = kinds[anchor]
+	sess.TargetKind = kinds[target]
 
 	sess.Options = nil
 	if s.wordFormat(u, sess.Base) == FormatChoice {

@@ -29,7 +29,7 @@ func TestRenderLearnInputHasShowAndMenuOnly(t *testing.T) {
 	}
 	text, k := render(&v)
 	require.Contains(t, text, "went", "text = %q", text)
-	require.NotContains(t, text, "(past)", "text = %q", text)
+	require.Contains(t, text, "went (past)", "text = %q", text)
 	require.Contains(t, text, "Введите инфинитив", "text = %q", text)
 	// no choice buttons; rows are [Показать] then [Меню]
 	require.Len(t, k.InlineKeyboard, 2, "keyboard = %+v", k.InlineKeyboard)
